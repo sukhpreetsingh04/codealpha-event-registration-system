@@ -1,5 +1,6 @@
 from django.http import JsonResponse
 from .models import Event
+from django.shortcuts import get_object_or_404
 
 def api_home(request):
     return JsonResponse({
@@ -25,7 +26,13 @@ def event_list(request):
     return JsonResponse({"events": data})
 
 def event_detail(request, event_id):
+    event = get_object_or_404(Event, id=event_id)
+
     return JsonResponse({
-        "event_id": event_id,
-        "message": "Event details endpoint"
+        "id": event.id,
+        "title": event.title,
+        "description": event.description,
+        "date": event.date,
+        "venue": event.venue,
+        "capacity": event.capacity
     })
