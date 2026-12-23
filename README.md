@@ -1,16 +1,16 @@
 # Event Registration System
 
-A Django-based backend project for managing events and user registrations, developed as part of the CodeAlpha internship.
+A Django-based backend application for managing events and user registrations, developed as part of the CodeAlpha internship.
 
 ## Features
 
 - Django-powered backend.
 - Database-backed event management.
 - Create and manage events through Django Admin.
-- Retrieve a list of available events.
-- Event detail API endpoint.
+- Retrieve all available events.
+- Retrieve individual event details.
 - Database models for events and user registrations.
-- Registration model linked to users and events.
+- User-event relationships through foreign keys.
 - Duplicate registration prevention.
 
 ## Tech Stack
@@ -19,6 +19,17 @@ A Django-based backend project for managing events and user registrations, devel
 - Django
 - Django REST Framework
 - SQLite
+
+## Development Environment
+
+Developed and tested using:
+
+- **OS:** Windows with WSL2
+- **Environment:** Ubuntu on WSL
+- **Terminal:** Linux Bash
+- **Editor:** Visual Studio Code
+
+All development, coding, dependency management, and project execution are performed within the WSL environment.
 
 ## Installation
 
@@ -32,15 +43,13 @@ cd codealpha-event-registration-system
 **2. Create a virtual environment**
 
 ```bash
-python -m venv venv
+python3 -m venv venv
 ```
 
 **3. Activate the environment**
 
-Windows:
-
 ```bash
-venv\Scripts\activate
+source venv/bin/activate
 ```
 
 **4. Install dependencies**
@@ -55,7 +64,7 @@ pip install -r requirements.txt
 python manage.py migrate
 ```
 
-**6. Run the development server**
+**6. Start the development server**
 
 ```bash
 python manage.py runserver
@@ -65,18 +74,22 @@ python manage.py runserver
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | `/api/` | API status |
+| GET | `/api/` | Check API status |
 | GET | `/api/events/` | Retrieve all events |
-| GET | `/api/events/<id>/` | Event details |
+| GET | `/api/events/<id>/` | Retrieve event details |
 
 ## Admin Panel
 
-Visit `http://127.0.0.1:8000/admin/` to manage events and registrations.
+Access Django Admin at:
 
-## Future Improvements
+`http://127.0.0.1:8000/admin/`
+
+Use the admin panel to manage events and registrations.
+
+## Planned Improvements
 
 - User authentication and authorization.
 - Event registration API.
 - View and cancel user registrations.
 - Event capacity validation.
-- Registration management and error handling.
+- Registration validation and error handling.
