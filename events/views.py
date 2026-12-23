@@ -16,7 +16,7 @@ def event_list(request):
             "id": event.id,
             "title": event.title,
             "description": event.description,
-            "date": event.date,
+            "date": event.date.isoformat(),
             "venue": event.venue,
             "capacity": event.capacity
         }
