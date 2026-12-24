@@ -2,6 +2,13 @@ from django.http import JsonResponse
 from .models import Event, Registration
 from django.shortcuts import get_object_or_404
 from django.views.decorators.csrf import csrf_exempt
+from django.contrib.auth.models import User
+from rest_framework.authtoken.models import Token
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
+from rest_framework.response import Response
+from rest_framework import status
+from rest_framework.authentication import TokenAuthentication
+from rest_framework.permissions import IsAuthenticated
 
 def api_home(request):
     return JsonResponse({
@@ -38,28 +45,52 @@ def event_detail(request, event_id):
         "capacity": event.capacity
     })
     
-@csrf_exempt
+@api_view(['POST'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
 def event_register(request, event_id):
+
     event = get_object_or_404(Event, id=event_id)
 
-    if request.method == 'POST':
-        if not request.user.is_authenticated:
-            return JsonResponse({
-                "error": "Authentication required."
-            }, status=401)
+    registration, created = Registration.objects.get_or_create(
+        user=request.user,
+        event=event
+    )
 
-        registration, created = Registration.objects.get_or_create(
-            user=request.user,
-            event=event
-        )
-        if not created:
-            return JsonResponse({
-                "message": "You are already registered for this event."
-            }, status=409)
-        return JsonResponse({
-            "message": f"Successfully registered for {event.title}!",
-            "registration_id": registration.id
-        }, status=201)
-    return JsonResponse({
-        "error": "Invalid request method. Please use POST."
-    }, status=405)
+    if not created:
+        return Response({
+            "message": "You are already registered for this event."
+        }, status=status.HTTP_409_CONFLICT)
+
+    return Response({
+        "message": f"Successfully registered for {event.title}!",
+        "registration_id": registration.id
+    }, status=status.HTTP_201_CREATED)
+    
+@api_view(['POST'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def user_register(request):
+    username = request.data.get('username')
+    email = request.data.get('email', '')
+    password = request.data.get('password')
+
+    if not username or not password:
+        return Response({
+            "error": "Username and password are required."
+        }, status=status.HTTP_400_BAD_REQUEST)
+    if User.objects.filter(username=username).exists():
+        return Response({
+            "error": "Username already exists."
+        }, status=status.HTTP_400_BAD_REQUEST)
+    user = User.objects.create_user(
+        username=username,
+        email=email,
+        password=password
+    )
+    token, created = Token.objects.get_or_create(user=user)
+    return Response({
+        "message": "User registered successfully.",
+        "username": user.username,
+        "token": token.key
+    }, status=status.HTTP_201_CREATED)
