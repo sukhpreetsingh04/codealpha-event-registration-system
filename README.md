@@ -1,95 +1,170 @@
 # Event Registration System
 
-A Django-based backend application for managing events and user registrations, developed as part of the CodeAlpha internship.
+A backend project built using **Python and Django** as part of the CodeAlpha Backend Development Internship.
 
-## Features
-
-- Django-powered backend.
-- Database-backed event management.
-- Create and manage events through Django Admin.
-- Retrieve all available events.
-- Retrieve individual event details.
-- Database models for events and user registrations.
-- User-event relationships through foreign keys.
-- Duplicate registration prevention.
+The project focuses on building an event management system where events can be created, stored, retrieved, and eventually connected with user registrations.
 
 ## Tech Stack
 
+- **Language:** Python
+- **Backend Framework:** Django
+- **API:** Django HTTP and JSON responses
+- **Database:** SQLite
+- **Additional Packages:** Django REST Framework, python-dotenv
+
+## Current Implementation
+
+### 1. Project Setup
+- Configured a Django project with a dedicated `events` application.
+- Separated project-level URL configuration from application-level routing.
+- Configured environment variables for managing the Django secret key.
+
+### 2. Event Management
+- Created an `Event` model with title, description, date, venue, and capacity fields.
+- Implemented an API endpoint to retrieve all available events.
+- Implemented an event-detail endpoint to retrieve and return individual event details using the event ID.
+
+### 3. User Registrations
+- Created a `Registration` model connecting users with events.
+- Used Django's configured user model through a foreign-key relationship.
+- Added automatic registration timestamps.
+- Enforced a unique constraint to prevent the same user from registering for the same event more than once.
+
+### 4. Django Admin
+- Registered the `Event` and `Registration` models with Django Admin.
+- Enabled database record management through the administrative interface.
+
+### 5. Database
+- Configured SQLite as the development database.
+- Created Django migrations for managing database schema changes.
+- Used Django ORM for database operations.
+
+## API Endpoints
+
+Base URL: `http://127.0.0.1:8000`
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/` | Displays the application welcome message. |
+| GET | `/api/` | Returns API status information. |
+| GET | `/api/events/` | Retrieves the list of events. |
+| GET | `/api/events/<event_id>/` | Retrieves details of a specific event. |
+
+## Project Structure
+
+```text
+codealpha-event-registration-system/
+│
+├── config/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── events/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── .env
+├── .gitignore
+├── manage.py
+└── README.md
+```
+
+## Getting Started
+
+### Prerequisites
+
 - Python
-- Django
-- Django REST Framework
-- SQLite
+- pip
+- Git
 
-## Development Environment
-
-Developed and tested using:
-
-- **OS:** Windows with WSL2
-- **Environment:** Ubuntu on WSL
-- **Terminal:** Linux Bash
-- **Editor:** Visual Studio Code
-
-All development, coding, dependency management, and project execution are performed within the WSL environment.
-
-## Installation
-
-**1. Clone the repository**
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/sukhpreetsingh04/codealpha-event-registration-system.git
+
 cd codealpha-event-registration-system
 ```
 
-**2. Create a virtual environment**
+### 2. Create a virtual environment
 
 ```bash
-python3 -m venv venv
+python -m venv venv
 ```
 
-**3. Activate the environment**
+Activate it:
 
+**Windows:**
+```bash
+venv\Scripts\activate
+```
+
+**Linux / macOS:**
 ```bash
 source venv/bin/activate
 ```
 
-**4. Install dependencies**
+### 3. Install dependencies
 
 ```bash
-pip install -r requirements.txt
+pip install django djangorestframework python-dotenv
 ```
 
-**5. Apply database migrations**
+### 4. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+secret_key_django=your_django_secret_key
+```
+
+Replace the placeholder with a Django secret key.
+
+### 5. Apply database migrations
 
 ```bash
+python manage.py makemigrations
 python manage.py migrate
 ```
 
-**6. Start the development server**
+### 6. Create an administrator account
+
+```bash
+python manage.py createsuperuser
+```
+
+Follow the prompts to configure the administrator account.
+
+### 7. Start the development server
 
 ```bash
 python manage.py runserver
 ```
 
-## API Endpoints
+The application will be available at:
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | `/api/` | Check API status |
-| GET | `/api/events/` | Retrieve all events |
-| GET | `/api/events/<id>/` | Retrieve event details |
+```text
+http://127.0.0.1:8000/
+```
 
-## Admin Panel
+## Django Admin
 
-Access Django Admin at:
+Access the administrative interface at:
 
-`http://127.0.0.1:8000/admin/`
+```text
+http://127.0.0.1:8000/admin/
+```
 
-Use the admin panel to manage events and registrations.
+Log in using the superuser credentials created earlier.
 
-## Planned Improvements
+## Project Status
 
-- User authentication and authorization.
-- Event registration API.
-- View and cancel user registrations.
-- Event capacity validation.
-- Registration validation and error handling.
+The project is currently under development. The Django project structure, event and registration models, database configuration, basic API routing, and administrative integration are in place.
