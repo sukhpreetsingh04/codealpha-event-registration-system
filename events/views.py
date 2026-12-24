@@ -68,8 +68,6 @@ def event_register(request, event_id):
     }, status=status.HTTP_201_CREATED)
     
 @api_view(['POST'])
-@authentication_classes([TokenAuthentication])
-@permission_classes([IsAuthenticated])
 def user_register(request):
     username = request.data.get('username')
     email = request.data.get('email', '')

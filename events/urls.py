@@ -8,5 +8,5 @@ urlpatterns = [
     path('events/', views.event_list, name='event-list'),
     path('events/<int:event_id>/', views.event_detail, name='event-detail'),
     path('events/<int:event_id>/register/', views.event_register, name='event-register'),
-    path('auth/register/', views.user_register, name='user-register')
+    path('register/', views.user_register, name='user-register')
 ]
