@@ -122,3 +122,20 @@ def my_registrations(request):
     return Response({
         "registrations": data
     }, status=status.HTTP_200_OK)
+    
+@api_view(['DELETE'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def registration_detail(request, registration_id):
+
+    registration = get_object_or_404(
+        Registration,
+        id=registration_id,
+        user=request.user
+    )
+
+    registration.delete()
+
+    return Response({
+        "message": "Registration cancelled successfully."
+    }, status=status.HTTP_200_OK)
