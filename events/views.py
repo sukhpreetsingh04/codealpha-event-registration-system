@@ -45,23 +45,30 @@ def event_detail(request, event_id):
         "capacity": event.capacity
     })
     
+
 @api_view(['POST'])
 @authentication_classes([TokenAuthentication])
 @permission_classes([IsAuthenticated])
 def event_register(request, event_id):
-
     event = get_object_or_404(Event, id=event_id)
-
-    registration, created = Registration.objects.get_or_create(
+    if Registration.objects.filter(
         user=request.user,
         event=event
-    )
-
-    if not created:
+    ).exists():
         return Response({
             "message": "You are already registered for this event."
         }, status=status.HTTP_409_CONFLICT)
-
+    registered_count = Registration.objects.filter(
+        event=event
+    ).count()
+    if registered_count >= event.capacity:
+        return Response({
+            "message": "Sorry, this event is already full."
+        }, status=status.HTTP_409_CONFLICT)
+    registration = Registration.objects.create(
+        user=request.user,
+        event=event
+    )
     return Response({
         "message": f"Successfully registered for {event.title}!",
         "registration_id": registration.id
