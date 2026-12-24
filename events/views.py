@@ -92,3 +92,33 @@ def user_register(request):
         "username": user.username,
         "token": token.key
     }, status=status.HTTP_201_CREATED)
+    
+
+@api_view(['GET'])
+@authentication_classes([TokenAuthentication])
+@permission_classes([IsAuthenticated])
+def my_registrations(request):
+
+    registrations = Registration.objects.filter(
+        user=request.user
+    ).select_related('event').order_by('-registered_at')
+
+    data = [
+        {
+            "registration_id": registration.id,
+            "registered_at": registration.registered_at.isoformat(),
+            "event": {
+                "id": registration.event.id,
+                "title": registration.event.title,
+                "description": registration.event.description,
+                "date": registration.event.date.isoformat(),
+                "venue": registration.event.venue,
+                "capacity": registration.event.capacity
+            }
+        }
+        for registration in registrations
+    ]
+
+    return Response({
+        "registrations": data
+    }, status=status.HTTP_200_OK)
